@@ -4,244 +4,230 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>The L-Fuscator</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --red:#cc0000;
-  --red-dark:#990000;
-  --red-light:#ff2222;
+  --blue:#0066cc;
+  --blue-dark:#0055aa;
+  --blue-light:#e8f0fb;
+  --green:#00a36c;
   --white:#ffffff;
-  --off-white:#f5f5f5;
-  --gray:#e0e0e0;
-  --dark:#1a1a1a;
-  --mid:#444;
-  --code-bg:#1c1c1c;
-  --code-border:#333;
+  --bg:#f2f2f2;
+  --border:#d4d4d4;
+  --text:#1a1a1a;
+  --muted:#666;
+  --code-bg:#1e1e1e;
 }
-body{
-  font-family:'Nunito',sans-serif;
-  background:var(--off-white);
-  color:var(--dark);
-  min-height:100vh;
-}
+body{font-family:'Source Sans 3',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;}
 
 /* NAV */
 nav{
-  background:var(--red);
-  padding:0 2rem;
+  background:var(--blue);
+  height:44px;
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  height:56px;
-  box-shadow:0 2px 8px rgba(0,0,0,0.25);
+  padding:0 16px;
+  gap:0;
+  box-shadow:0 2px 4px rgba(0,0,0,0.2);
 }
 .nav-logo{
-  font-size:1.4rem;
-  font-weight:900;
-  color:var(--white);
-  letter-spacing:-0.5px;
+  font-size:20px;font-weight:700;color:white;
+  margin-right:24px;letter-spacing:-0.5px;
+  display:flex;align-items:center;gap:6px;
 }
-.nav-logo span{color:rgba(255,255,255,0.6);}
-.nav-badge{
-  font-size:11px;
-  font-weight:700;
-  background:rgba(255,255,255,0.2);
-  color:white;
-  padding:3px 10px;
-  border-radius:999px;
-  letter-spacing:0.5px;
+.nav-logo .bracket{color:rgba(255,255,255,0.5);}
+.nav-links{display:flex;gap:0;}
+.nav-links a{
+  color:rgba(255,255,255,0.85);font-size:13px;font-weight:600;
+  text-decoration:none;padding:0 14px;height:44px;
+  display:flex;align-items:center;
+  border-right:1px solid rgba(255,255,255,0.1);
+  transition:background 0.1s;
 }
+.nav-links a:first-child{border-left:1px solid rgba(255,255,255,0.1);}
+.nav-links a:hover{background:rgba(255,255,255,0.15);color:white;}
+.nav-links a.active{background:rgba(0,0,0,0.15);color:white;}
 
-/* HERO */
-.hero{
-  background:var(--red);
-  padding:2.5rem 2rem 3rem;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-}
-.hero::after{
-  content:'';
-  display:block;
-  position:absolute;
-  bottom:-1px; left:0; right:0;
-  height:32px;
-  background:var(--off-white);
-  clip-path:ellipse(55% 100% at 50% 100%);
-}
-.hero h1{
-  font-size:2.6rem;
-  font-weight:900;
-  color:var(--white);
-  letter-spacing:-1px;
-  line-height:1.1;
-}
-.hero h1 em{
-  font-style:normal;
-  color:rgba(255,255,255,0.55);
-}
-.hero p{
-  margin-top:0.6rem;
-  color:rgba(255,255,255,0.75);
-  font-size:1rem;
-  font-weight:400;
-}
-
-/* MAIN */
-main{
-  max-width:1000px;
-  margin:0 auto;
-  padding:2rem 1.5rem 4rem;
-}
-
-/* OPTIONS BAR */
-.options-label{
-  font-size:12px;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  color:var(--mid);
-  margin-bottom:10px;
-}
-.options{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-bottom:1.5rem;
-}
-.opt{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  font-size:13px;
-  font-family:'Nunito',sans-serif;
-  color:var(--mid);
+/* SUBHEADER */
+.subheader{
   background:white;
-  border:1.5px solid var(--gray);
-  border-radius:8px;
-  padding:6px 12px;
-  cursor:pointer;
-  user-select:none;
-  transition:border-color 0.15s, color 0.15s;
-  font-weight:700;
+  border-bottom:1px solid var(--border);
+  padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;
 }
-.opt input{accent-color:var(--red);}
-.opt.active{border-color:var(--red);color:var(--red);}
+.subheader-title{font-size:18px;font-weight:700;color:var(--text);}
+.subheader-sub{font-size:12px;color:var(--muted);margin-top:1px;}
+.badge{
+  background:var(--green);color:white;
+  font-size:11px;font-weight:700;
+  padding:3px 10px;border-radius:3px;
+  letter-spacing:0.3px;
+}
+
+/* LAYOUT */
+.page{display:flex;max-width:1060px;margin:14px auto;gap:14px;padding:0 14px;}
+.sidebar{width:200px;flex-shrink:0;}
+.content{flex:1;min-width:0;}
+
+/* SIDEBAR */
+.sidebar-section{background:white;border:1px solid var(--border);margin-bottom:10px;}
+.sidebar-header{
+  background:var(--blue);color:white;
+  font-size:12px;font-weight:700;
+  padding:6px 10px;letter-spacing:0.3px;
+  text-transform:uppercase;
+}
+.sidebar-item{
+  display:flex;align-items:center;
+  padding:7px 10px;
+  font-size:13px;color:var(--text);
+  border-bottom:1px solid #f0f0f0;
+  cursor:pointer;gap:7px;
+  user-select:none;
+  transition:background 0.1s;
+}
+.sidebar-item:last-child{border-bottom:none;}
+.sidebar-item:hover{background:#f7f7f7;}
+.sidebar-item input{accent-color:var(--blue);cursor:pointer;}
+.sidebar-item.active{color:var(--blue);font-weight:600;}
+
+/* CARD */
+.card{background:white;border:1px solid var(--border);margin-bottom:12px;}
+.card-header{
+  background:#f7f7f7;border-bottom:1px solid var(--border);
+  padding:8px 12px;font-size:13px;font-weight:700;color:var(--text);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.card-body{padding:12px;}
+
+/* EDITORS */
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:600px){.editor-grid{grid-template-columns:1fr;}}
+.editor-col label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;}
+textarea{
+  width:100%;height:260px;
+  font-family:'Source Code Pro',monospace;font-size:11.5px;
+  background:var(--code-bg);color:#d4d4d4;
+  border:1px solid #444;
+  border-radius:2px;
+  padding:10px;resize:vertical;outline:none;line-height:1.6;
+}
+textarea:focus{border-color:var(--blue);}
+textarea::placeholder{color:#555;}
+textarea[readonly]{background:#161616;}
 
 /* WATERMARK ROW */
 .wm-row{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-bottom:1.5rem;
-  flex-wrap:wrap;
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;
+  background:#fffbe6;border-bottom:1px solid #e8d96e;
+  font-size:12px;color:#7a6a00;font-weight:600;
 }
-.wm-row label{font-size:13px;font-weight:700;color:var(--mid);white-space:nowrap;}
-.wm-row input[type=text]{
-  flex:1;
-  min-width:180px;
-  font-family:'Nunito',sans-serif;
-  font-size:13px;
-  padding:7px 12px;
-  border:1.5px solid var(--gray);
-  border-radius:8px;
-  background:white;
-  color:var(--dark);
-  outline:none;
-  transition:border-color 0.15s;
+.wm-preview{
+  font-family:'Source Code Pro',monospace;
+  font-size:11px;color:#555;
+  background:#f5f5f5;border:1px solid var(--border);
+  padding:3px 8px;border-radius:2px;
 }
-.wm-row input[type=text]:focus{border-color:var(--red);}
-.wm-toggle{
-  display:flex;align-items:center;gap:6px;
-  font-size:13px;font-weight:700;color:var(--mid);cursor:pointer;
-}
-.wm-toggle input{accent-color:var(--red);}
 
-/* EDITOR GRID */
-.editor-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-  margin-bottom:1.25rem;
-}
-@media(max-width:640px){.editor-grid{grid-template-columns:1fr;}}
-.editor-col label{
-  font-size:12px;font-weight:700;text-transform:uppercase;
-  letter-spacing:1px;color:var(--mid);display:block;margin-bottom:8px;
-}
-textarea{
-  width:100%;height:260px;
-  font-family:'Source Code Pro',monospace;font-size:12px;
-  background:var(--code-bg);color:#e8e8e8;
-  border:1.5px solid var(--code-border);
-  border-radius:10px;
-  padding:12px;resize:vertical;outline:none;line-height:1.6;
-  transition:border-color 0.15s;
-}
-textarea:focus{border-color:var(--red);}
-textarea::placeholder{color:#555;}
-
-/* ACTIONS */
-.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+/* BUTTONS */
+.btn-row{display:flex;gap:8px;padding:10px 12px;background:#f7f7f7;border-top:1px solid var(--border);align-items:center;}
 .btn{
-  font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;
-  padding:9px 20px;
-  border-radius:8px;
-  cursor:pointer;
-  border:none;
-  transition:transform 0.1s,opacity 0.15s;
+  font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:700;
+  padding:6px 16px;border-radius:3px;cursor:pointer;
+  border:1px solid transparent;transition:filter 0.1s;
 }
-.btn:active{transform:scale(0.97);}
-.btn-primary{background:var(--red);color:white;}
-.btn-primary:hover{background:var(--red-light);}
-.btn-secondary{background:white;color:var(--mid);border:1.5px solid var(--gray);}
-.btn-secondary:hover{border-color:#bbb;color:var(--dark);}
-.status{
-  font-size:12px;font-weight:700;
-  color:var(--mid);margin-top:10px;min-height:16px;
-}
+.btn:active{filter:brightness(0.9);}
+.btn-blue{background:var(--blue);color:white;border-color:var(--blue-dark);}
+.btn-blue:hover{background:var(--blue-dark);}
+.btn-gray{background:white;color:var(--text);border-color:var(--border);}
+.btn-gray:hover{background:#f0f0f0;}
+.status{font-size:12px;color:var(--muted);margin-left:4px;}
 
 /* FOOTER */
 footer{
-  text-align:center;
-  padding:1.5rem;
-  font-size:12px;
-  color:#aaa;
-  border-top:1px solid var(--gray);
+  text-align:center;padding:16px;
+  font-size:11px;color:#999;
+  border-top:1px solid var(--border);
+  background:white;margin-top:20px;
 }
-footer a{color:var(--red);text-decoration:none;}
+footer a{color:var(--blue);text-decoration:none;}
+footer a:hover{text-decoration:underline;}
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="nav-logo">The L-Fuscator <span>// LuaU</span></div>
-  <div class="nav-badge">FREE</div>
+  <div class="nav-logo"><span class="bracket">[</span>L<span class="bracket">]</span> L-Fuscator</div>
+  <div class="nav-links">
+    <a href="#" class="active">Obfuscator</a>
+    <a href="#">About</a>
+    <a href="https://github.com/L-DEV2/L-fuscator" target="_blank">GitHub</a>
+  </div>
 </nav>
 
-<div class="hero">
-  <h1>The <em>L</em>-Fuscator</h1>
-  <p>Free LuaU obfuscator &mdash; protect your Roblox scripts instantly</p>
+<div class="subheader">
+  <div>
+    <div class="subheader-title">The L-Fuscator</div>
+    <div class="subheader-sub">Free LuaU script obfuscator for Roblox</div>
+  </div>
+  <div class="badge">FREE</div>
 </div>
 
-<main>
+<div class="page">
 
-  <div class="options-label">Obfuscation options</div>
-  <div class="options" id="opts">
-    <label class="opt active"><input type="checkbox" checked data-key="rename"> Rename variables</label>
-    <label class="opt active"><input type="checkbox" checked data-key="strings"> String encoding</label>
-    <label class="opt active"><input type="checkbox" checked data-key="numbers"> Number encoding</label>
-    <label class="opt active"><input type="checkbox" checked data-key="junk"> Junk insertion</label>
-    <label class="opt"><input type="checkbox" data-key="flatten"> Control flow flattening</label>
-    <label class="opt"><input type="checkbox" data-key="wrap"> Chunk wrapper</label>
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-header">Options</div>
+      <label class="sidebar-item active" id="lbl-rename">
+        <input type="checkbox" checked data-key="rename"> Rename variables
+      </label>
+      <label class="sidebar-item active" id="lbl-strings">
+        <input type="checkbox" checked data-key="strings"> String encoding
+      </label>
+      <label class="sidebar-item active" id="lbl-numbers">
+        <input type="checkbox" checked data-key="numbers"> Number encoding
+      </label>
+      <label class="sidebar-item active" id="lbl-junk">
+        <input type="checkbox" checked data-key="junk"> Junk insertion
+      </label>
+      <label class="sidebar-item" id="lbl-flatten">
+        <input type="checkbox" data-key="flatten"> Flow flattening
+      </label>
+      <label class="sidebar-item" id="lbl-wrap">
+        <input type="checkbox" data-key="wrap"> Chunk wrapper
+      </label>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-header">Info</div>
+      <div class="sidebar-item" style="cursor:default;flex-direction:column;align-items:flex-start;gap:2px;">
+        <span style="color:var(--muted);font-size:11px;">Version</span>
+        <span style="font-weight:700;">1.0</span>
+      </div>
+      <div class="sidebar-item" style="cursor:default;flex-direction:column;align-items:flex-start;gap:2px;">
+        <span style="color:var(--muted);font-size:11px;">Language</span>
+        <span style="font-weight:700;">LuaU / Lua 5.1</span>
+      </div>
+    </div>
   </div>
 
-
-  <div class="editor-grid">
-    <div class="editor-col">
-      <label>Input LuaU</label>
-      <textarea id="input" placeholder="-- Paste your LuaU script here
+  <div class="content">
+    <div class="card">
+      <div class="card-header">
+        Script Editor
+        <span style="font-size:11px;color:var(--muted);font-weight:400;">Paste your script on the left, get obfuscated output on the right</span>
+      </div>
+      <div class="wm-row">
+        &#128274; Watermark applied to all output:
+        <span class="wm-preview" id="wm-preview">-- Edit YOUR_NAME and YOUR_SITE in the source</span>
+      </div>
+      <div class="card-body">
+        <div class="editor-grid">
+          <div class="editor-col">
+            <label>Input</label>
+            <textarea id="input" placeholder="-- Paste your LuaU script here
 local function greet(name)
   local msg = &quot;Hello, &quot; .. name .. &quot;!&quot;
   print(msg)
@@ -249,119 +235,128 @@ local function greet(name)
 end
 
 greet(&quot;World&quot;)"></textarea>
-    </div>
-    <div class="editor-col">
-      <label>Obfuscated output</label>
-      <textarea id="output" readonly placeholder="-- Output will appear here after obfuscating"></textarea>
+          </div>
+          <div class="editor-col">
+            <label>Output</label>
+            <textarea id="output" readonly placeholder="-- Obfuscated output appears here"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-blue" onclick="obfuscate()">Obfuscate</button>
+        <button class="btn btn-gray" onclick="copyOut()">Copy output</button>
+        <button class="btn btn-gray" onclick="document.getElementById('output').value='';setStatus('')">Clear</button>
+        <span class="status" id="status"></span>
+      </div>
     </div>
   </div>
 
-  <div class="actions">
-    <button class="btn btn-primary" onclick="obfuscate()">Obfuscate</button>
-    <button class="btn btn-secondary" onclick="copyOut()">Copy output</button>
-    <button class="btn btn-secondary" onclick="document.getElementById('output').value='';setStatus('')">Clear</button>
-  </div>
-  <div class="status" id="status"></div>
-
-</main>
+</div>
 
 <footer>
-  The L-Fuscator &mdash; free LuaU script protection &mdash; <a href="#">l-fuscator.com</a>
+  The L-Fuscator &mdash; free LuaU obfuscation &mdash; <a href="https://l-dev2.github.io/L-fuscator">l-dev2.github.io/L-fuscator</a>
 </footer>
 
 <script>
-document.querySelectorAll('.opt').forEach(el=>{
-  el.querySelector('input').addEventListener('change',function(){
-    el.classList.toggle('active',this.checked);
+// ── watermark (edit these) ───────────────────────────────────────────────────
+var YOUR_NAME = "YourNameHere";
+var YOUR_SITE = "yoursite.com";
+// ────────────────────────────────────────────────────────────────────────────
+
+document.getElementById('wm-preview').textContent = '-- ' + YOUR_NAME + ' | ' + YOUR_SITE;
+
+document.querySelectorAll('.sidebar-item input').forEach(function(cb){
+  cb.addEventListener('change', function(){
+    var lbl = cb.closest('.sidebar-item');
+    lbl.classList.toggle('active', cb.checked);
   });
 });
 
 function getOpts(){
-  const o={};
-  document.querySelectorAll('.opt input').forEach(cb=>{o[cb.dataset.key]=cb.checked;});
+  var o={};
+  document.querySelectorAll('.sidebar-item input').forEach(function(cb){ o[cb.dataset.key]=cb.checked; });
   return o;
 }
-function setStatus(m){document.getElementById('status').textContent=m;}
+function setStatus(m){ document.getElementById('status').textContent=m; }
 function copyOut(){
-  const v=document.getElementById('output').value;
+  var v=document.getElementById('output').value;
   if(!v)return;
   navigator.clipboard.writeText(v)
-    .then(()=>setStatus('Copied to clipboard!'))
-    .catch(()=>setStatus('Select and copy manually.'));
+    .then(function(){ setStatus('Copied!'); })
+    .catch(function(){ setStatus('Select and copy manually.'); });
 }
 
-const LUA_KEYWORDS=new Set(['and','break','do','else','elseif','end','false','for','function','goto','if','in','local','nil','not','or','repeat','return','then','true','until','while','continue']);
-const LUA_BUILTINS=new Set(['print','tostring','tonumber','type','pairs','ipairs','next','select','unpack','table','string','math','io','os','coroutine','pcall','xpcall','error','assert','rawget','rawset','rawequal','rawlen','setmetatable','getmetatable','require','loadstring','load','loadfile','dofile','collectgarbage','gcinfo','newproxy','typeof','warn','task','workspace','game','script','tick','wait','delay','spawn','Instance','Vector3','Vector2','CFrame','Color3','UDim','UDim2','Enum','BrickColor','Humanoid','BasePart','Part']);
+var LUA_KEYWORDS=new Set(['and','break','do','else','elseif','end','false','for','function','goto','if','in','local','nil','not','or','repeat','return','then','true','until','while','continue']);
+var LUA_BUILTINS=new Set(['print','tostring','tonumber','type','pairs','ipairs','next','select','unpack','table','string','math','io','os','coroutine','pcall','xpcall','error','assert','rawget','rawset','rawequal','rawlen','setmetatable','getmetatable','require','loadstring','load','loadfile','dofile','collectgarbage','gcinfo','newproxy','typeof','warn','task','workspace','game','script','tick','wait','delay','spawn','Instance','Vector3','Vector2','CFrame','Color3','UDim','UDim2','Enum','BrickColor','Humanoid','BasePart','Part']);
 
-let _nc=0;
+var _nc=0;
 function freshName(){
-  const c='lIiOo';
-  let n=++_nc,s='';
-  do{s=c[n%5]+s;n=Math.floor(n/5);}while(n>0);
+  var c='lIiOo',n=++_nc,s='';
+  do{ s=c[n%5]+s; n=Math.floor(n/5); }while(n>0);
   return '_'+s;
 }
 
 function tokenize(src){
-  const tokens=[];let i=0;
+  var tokens=[],i=0;
   while(i<src.length){
     if(src[i]==='['&&(src[i+1]==='['||src[i+1]==='=')){
-      let level=0,j=i+1;
+      var level=0,j=i+1;
       while(src[j]==='='){level++;j++;}
       if(src[j]==='['){
-        const close=']'+'='.repeat(level)+']';
-        const end=src.indexOf(close,j+1);
-        const raw=src.slice(i,end===-1?src.length:end+close.length);
+        var close=']'+'='.repeat(level)+']';
+        var end=src.indexOf(close,j+1);
+        var raw=src.slice(i,end===-1?src.length:end+close.length);
         tokens.push({type:'longstr',val:raw});i+=raw.length;continue;
       }
     }
     if(src[i]==='"'||src[i]==="'"){
-      const q=src[i];let j=i+1,s=q;
-      while(j<src.length&&src[j]!==q){
-        if(src[j]==='\\'){s+=src[j]+src[j+1];j+=2;}
-        else{s+=src[j++];}
+      var q=src[i],j2=i+1,s2=q;
+      while(j2<src.length&&src[j2]!==q){
+        if(src[j2]==='\\'){s2+=src[j2]+src[j2+1];j2+=2;}
+        else{s2+=src[j2++];}
       }
-      s+=q;
-      tokens.push({type:'string',val:s,inner:s.slice(1,-1)});
-      i=j+1;continue;
+      s2+=q;
+      tokens.push({type:'string',val:s2,inner:s2.slice(1,-1)});
+      i=j2+1;continue;
     }
     if(src[i]==='-'&&src[i+1]==='-'){
-      let j=i+2;
-      if(src[j]==='['){
-        let lv=0,k=j+1;
+      var j3=i+2;
+      if(src[j3]==='['){
+        var lv=0,k=j3+1;
         while(src[k]==='='){lv++;k++;}
         if(src[k]==='['){
-          const cl=']'+'='.repeat(lv)+']';
-          const e2=src.indexOf(cl,k+1);
-          const r2=src.slice(i,e2===-1?src.length:e2+cl.length);
+          var cl=']'+'='.repeat(lv)+']';
+          var e2=src.indexOf(cl,k+1);
+          var r2=src.slice(i,e2===-1?src.length:e2+cl.length);
           tokens.push({type:'comment',val:r2});i+=r2.length;continue;
         }
       }
-      while(j<src.length&&src[j]!=='\n')j++;
-      tokens.push({type:'comment',val:src.slice(i,j)});i=j;continue;
+      while(j3<src.length&&src[j3]!=='\n')j3++;
+      tokens.push({type:'comment',val:src.slice(i,j3)});i=j3;continue;
     }
     if(/[0-9]/.test(src[i])||(src[i]==='.'&&/[0-9]/.test(src[i+1]))){
-      let j=i;
-      if(src[j]==='0'&&(src[j+1]==='x'||src[j+1]==='X')){j+=2;while(/[0-9a-fA-F_]/.test(src[j]))j++;}
+      var j4=i;
+      if(src[j4]==='0'&&(src[j4+1]==='x'||src[j4+1]==='X')){j4+=2;while(/[0-9a-fA-F_]/.test(src[j4]))j4++;}
       else{
-        while(/[0-9_]/.test(src[j]))j++;
-        if(src[j]==='.')j++;
-        while(/[0-9_]/.test(src[j]))j++;
-        if(src[j]==='e'||src[j]==='E'){j++;if(src[j]==='+'||src[j]==='-')j++;while(/[0-9]/.test(src[j]))j++;}
+        while(/[0-9_]/.test(src[j4]))j4++;
+        if(src[j4]==='.')j4++;
+        while(/[0-9_]/.test(src[j4]))j4++;
+        if(src[j4]==='e'||src[j4]==='E'){j4++;if(src[j4]==='+'||src[j4]==='-')j4++;while(/[0-9]/.test(src[j4]))j4++;}
       }
-      tokens.push({type:'number',val:src.slice(i,j)});i=j;continue;
+      tokens.push({type:'number',val:src.slice(i,j4)});i=j4;continue;
     }
     if(/[a-zA-Z_]/.test(src[i])){
-      let j=i;
-      while(j<src.length&&/[a-zA-Z0-9_]/.test(src[j]))j++;
-      const word=src.slice(i,j);
+      var j5=i;
+      while(j5<src.length&&/[a-zA-Z0-9_]/.test(src[j5]))j5++;
+      var word=src.slice(i,j5);
       tokens.push({type:LUA_KEYWORDS.has(word)?'keyword':'ident',val:word});
-      i=j;continue;
+      i=j5;continue;
     }
     if(/\s/.test(src[i])){
-      let j=i;while(j<src.length&&/\s/.test(src[j]))j++;
-      tokens.push({type:'ws',val:src.slice(i,j)});i=j;continue;
+      var j6=i;while(j6<src.length&&/\s/.test(src[j6]))j6++;
+      tokens.push({type:'ws',val:src.slice(i,j6)});i=j6;continue;
     }
-    const two=src.slice(i,i+2);
+    var two=src.slice(i,i+2);
     if(['..','==','~=','<=','>=','//'].includes(two)){tokens.push({type:'op',val:two});i+=2;continue;}
     tokens.push({type:'punct',val:src[i]});i++;
   }
@@ -369,95 +364,79 @@ function tokenize(src){
 }
 
 function encodeString(inner){
-  const bytes=[];
-  for(let i=0;i<inner.length;i++)bytes.push(inner.charCodeAt(i));
+  var bytes=[];
+  for(var i=0;i<inner.length;i++)bytes.push(inner.charCodeAt(i));
   if(bytes.length===0)return'""';
-  return'(function()local _s=""'+bytes.map(b=>`;_s=_s..string.char(${b})`).join('')+';return _s end)()';
+  return'(function()local _s=""'+bytes.map(function(b){return';_s=_s..string.char('+b+')'}).join('')+';return _s end)()';
 }
-
 function encodeNumber(v){
-  const n=Number(v);
+  var n=Number(v);
   if(!isFinite(n)||!Number.isInteger(n)||Math.abs(n)>1e9)return v;
   if(n===0)return'(0)';
-  const a=Math.floor(Math.random()*100)+1;
-  return`(${a}+(${n-a}))`;
+  var a=Math.floor(Math.random()*100)+1;
+  return'('+a+'+'+'('+(n-a)+'))';
 }
-
 function makeJunk(){
-  const v=freshName();
-  const ops=[
-    `local ${v}=${Math.floor(Math.random()*999)+1}`,
-    `local ${v}=string.char(${Math.floor(Math.random()*26)+65})`,
-    `local ${v}=not false`,
-  ];
+  var v=freshName();
+  var ops=['local '+v+'='+(Math.floor(Math.random()*999)+1),'local '+v+'=string.char('+(Math.floor(Math.random()*26)+65)+')','local '+v+'=not false'];
   return ops[Math.floor(Math.random()*ops.length)];
 }
 
-function buildWatermark(){
-  // Edit these two lines to set your watermark
-  var YOUR_NAME = "YourNameHere";
-  var YOUR_SITE = "yoursite.com";
-  return"-- " + YOUR_NAME + " | " + YOUR_SITE + "\n";
-}
-
 function obfuscate(){
-  const src=document.getElementById('input').value.trim();
+  var src=document.getElementById('input').value.trim();
   if(!src){setStatus('Paste some code first.');return;}
-  const opts=getOpts();
-  _nc=0;
-
-  let tokens;
+  var opts=getOpts();_nc=0;
+  var tokens;
   try{tokens=tokenize(src);}catch(e){setStatus('Error: '+e.message);return;}
 
-  const declared=new Set();
-  for(let i=0;i<tokens.length;i++){
-    const t=tokens[i];
+  var declared=new Set();
+  for(var i=0;i<tokens.length;i++){
+    var t=tokens[i];
     if(t.type==='keyword'&&(t.val==='local'||t.val==='function'||t.val==='for')){
-      let j=i+1;
+      var j=i+1;
       while(j<tokens.length&&tokens[j].type==='ws')j++;
       if(j<tokens.length&&tokens[j].type==='ident'&&!LUA_BUILTINS.has(tokens[j].val))
         declared.add(tokens[j].val);
     }
   }
+  var renameMap={};
+  if(opts.rename){declared.forEach(function(n){renameMap[n]=freshName();});}
 
-  const renameMap={};
-  if(opts.rename){for(const n of declared)renameMap[n]=freshName();}
+  var out=[];
+  var junkBudget=opts.junk?Math.max(1,Math.floor(src.length/120)):0;
+  var junkInserted=0;
 
-  const out=[];
-  let junkBudget=opts.junk?Math.max(1,Math.floor(src.length/120)):0;
-  let junkInserted=0;
-
-  for(let i=0;i<tokens.length;i++){
-    const t=tokens[i];
-    if(t.type==='comment')continue;
-    if(t.type==='ws'){
-      out.push(t.val);
-      if(opts.junk&&junkInserted<junkBudget&&t.val.includes('\n')&&Math.random()<0.25){
+  for(var i2=0;i2<tokens.length;i2++){
+    var t2=tokens[i2];
+    if(t2.type==='comment')continue;
+    if(t2.type==='ws'){
+      out.push(t2.val);
+      if(opts.junk&&junkInserted<junkBudget&&t2.val.includes('\n')&&Math.random()<0.25){
         out.push(makeJunk()+'\n');junkInserted++;
       }
       continue;
     }
-    if(t.type==='string'&&opts.strings){out.push(encodeString(t.inner));continue;}
-    if(t.type==='longstr'){out.push(t.val);continue;}
-    if(t.type==='number'&&opts.numbers){out.push(encodeNumber(t.val));continue;}
-    if(t.type==='ident'&&opts.rename&&renameMap[t.val]){out.push(renameMap[t.val]);}
-    else out.push(t.val);
+    if(t2.type==='string'&&opts.strings){out.push(encodeString(t2.inner));continue;}
+    if(t2.type==='longstr'){out.push(t2.val);continue;}
+    if(t2.type==='number'&&opts.numbers){out.push(encodeNumber(t2.val));continue;}
+    if(t2.type==='ident'&&opts.rename&&renameMap[t2.val]){out.push(renameMap[t2.val]);}
+    else out.push(t2.val);
   }
 
-  let result=out.join('');
+  var result=out.join('');
   if(opts.flatten){
-    const sv=freshName();
-    result=`local ${sv}=1\nwhile ${sv}==1 do\n${sv}=2\n${result}\nend\n`;
+    var sv=freshName();
+    result='local '+sv+'=1\nwhile '+sv+'==1 do\n'+sv+'=2\n'+result+'\nend\n';
   }
   if(opts.wrap){
-    const wv=freshName();
-    result=`local ${wv}=loadstring or load\n${wv}(${encodeString(result)})()\n`;
+    var wv=freshName();
+    result='local '+wv+'=loadstring or load\n'+wv+'('+encodeString(result)+')()\n';
   }
 
-  const wm=buildWatermark();
+  var wm='-- '+YOUR_NAME+' | '+YOUR_SITE+'\n';
   document.getElementById('output').value=wm+result;
-  const lines=(wm+result).split('\n').length;
-  setStatus(`Done — ${lines} lines · ${Object.keys(renameMap).length} names renamed · comments stripped`);
+  var lines=(wm+result).split('\n').length;
+  setStatus('Done \u2014 '+lines+' lines \u00b7 '+Object.keys(renameMap).length+' names renamed');
 }
 </script>
 </body>
